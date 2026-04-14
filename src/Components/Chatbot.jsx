@@ -15,30 +15,27 @@ const Chatbot = () => {
     const userMessage = input;
 
     // User message add
-    setmessage((prev) => [
-      ...prev,
-      { sender: "user", text: userMessage },
-    ]);
+    setmessage((prev) => [...prev, { sender: "user", text: userMessage }]);
 
     setinput("");
 
     try {
       // 🔥 Backend API call
-      const res = await fetch("http://localhost:5000/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const res = await fetch(
+        "https://ai-chatbot-backend-n51d.onrender.com/chat",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ message: userMessage }),
         },
-        body: JSON.stringify({ message: userMessage }),
-      });
+      );
 
       const data = await res.json();
 
       // Bot response
-      setmessage((prev) => [
-        ...prev,
-        { sender: "bot", text: data.response },
-      ]);
+      setmessage((prev) => [...prev, { sender: "bot", text: data.response }]);
     } catch (error) {
       // Error handling
       setmessage((prev) => [
